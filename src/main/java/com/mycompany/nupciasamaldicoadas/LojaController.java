@@ -16,6 +16,16 @@ public class LojaController {
     }
     
     @FXML
+    private void irDica() throws IOException {
+        App.setRoot("dica");
+    }
+    
+     @FXML
+    private void irInventario() throws IOException {
+        App.setRoot("inventario");
+    }
+    
+    @FXML
     private void voltarCenario() throws IOException {
         // Volta exatamente para o cenário que foi salvo antes de entrar aqui
         App.setRoot(App.cenarioAnterior);
