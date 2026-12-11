@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="12" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.nupciasamaldicoadas.RankingController">
+    
+    <padding><Insets bottom="20" left="20" right="20" top="20"/></padding>
+    
+    <Label text="Ranking Geral" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+    
+    <TableView fx:id="tblRanking" prefHeight="320">
+        <columns>
+            <TableColumn fx:id="colPosicao" text="Posição" prefWidth="80"/>
+            <TableColumn fx:id="colNome" text="Detetive" prefWidth="250"/>
+            <TableColumn fx:id="colPontuacao" text="Pontuação" prefWidth="150"/>
+            <TableColumn fx:id="colCasamentos" text="Casamentos" prefWidth="150"/>
+        </columns>
+    </TableView>
+    
+    <HBox alignment="CENTER" spacing="15">
+        <Button text="Exportar Ranking (CSV)" onAction="#onExportarCSVClick"/>
+        <Button text="Voltar ao Menu" onAction="#onVoltarMenuClick"/>
+    </HBox>
+    
+    <Label fx:id="lblStatusExport"/>
+</VBox>

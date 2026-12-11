@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.*?>
 <?import javafx.geometry.Insets?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.nupciasamaldicoadas.MenuController">
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.mycompany.nupciasamaldicoadas.MenuController">
    <children>
-      <Button fx:id="btnComecar" text="Começar Jogo" onAction="#comecarJogo"/>
-      <Button fx:id="btnRanking" text="Ranking" onAction="#ranking"/>
-      <Button fx:id="btnCreditos" text="Créditos" onAction="#creditos"/>
-      <Button fx:id="btnEncerrar" text="Encerrar" onAction="#encerrar"/>
+      <TextField fx:id="txtNomeJogador" promptText="Digite o nome do seu Detetive" maxWidth="300"/>
+      <Button text="Começar Jogo" onAction="#comecarJogo"/>
+      <Button text="Ranking" onAction="#ranking"/>
+      <Button text="Créditos" onAction="#creditos"/>
+      <Button text="Encerrar" onAction="#encerrar"/>
    </children>
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
