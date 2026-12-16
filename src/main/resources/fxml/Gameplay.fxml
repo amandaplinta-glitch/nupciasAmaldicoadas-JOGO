@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="680.0" prefWidth="1020.0"
+           xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.GameplayController" style="-fx-font-family: 'Segoe UI', Arial, sans-serif;">
+    <children>
+        <ImageView fx:id="imgCenario" fitHeight="680.0" fitWidth="1020.0" preserveRatio="false" />
+        <Label fx:id="lblArea"/>
+        
+        <BorderPane pickOnBounds="false">
+            <top>
+                <HBox alignment="CENTER_LEFT" spacing="16.0" style="-fx-background-color: rgba(18, 14, 14, 0.90); -fx-border-color: #6b4c2b; -fx-border-width: 0 0 2 0;">
+                    <padding>
+                        <Insets bottom="10.0" left="16.0" right="16.0" top="10.0" />
+                    </padding>
+                    <children>
+                        <Label fx:id="lblJogador" text="Detetive: -"  style="-fx-text-fill: #f5ebd6; -fx-font-size: 13px; -fx-font-weight: bold;" />
+                        <Label fx:id="lblDia" text="Dia: 1"  style="-fx-text-fill: #f5ebd6; -fx-font-size: 13px; -fx-font-weight: bold;" />
+                        <Label fx:id="lblSaldo" text="Saldo: R$ 10.000,00"  style="-fx-text-fill: #f5ebd6; -fx-font-size: 13px; -fx-font-weight: bold;" />
+                        <Label fx:id="lblJornais" text="Jornais: 0/5"  style="-fx-text-fill: #f5ebd6; -fx-font-size: 13px; -fx-font-weight: bold;" />
+                        <Label fx:id="lblArma" text="Arma: Nenhuma"  style="-fx-text-fill: #f5ebd6; -fx-font-size: 13px; -fx-font-weight: bold;" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button onAction="#acaoAbrirInventario" text="Inventário"  style="-fx-background-color: #7c4d25; -fx-text-fill: #fff7e6; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #c89b54; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 8 18 8 18;" />
+                        <Button onAction="#acaoVoltarMenu" text="Menu"  style="-fx-background-color: #2c2623; -fx-text-fill: #f0e2c8; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #7d6748; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 7 14 7 14;" />
+                    </children>
+                </HBox>
+            </top>
+
+            <center>
+                <VBox alignment="TOP_CENTER" pickOnBounds="false" spacing="12.0">
+                    <padding>
+                        <Insets left="30.0" right="30.0" top="18.0" />
+                    </padding>
+                    <children>
+                        <Label fx:id="lblNotificacao" managed="false" maxWidth="820.0"
+                               text="" visible="false" wrapText="true" textAlignment="CENTER"  style="-fx-background-color: rgba(32, 22, 14, 0.94); -fx-border-color: #e0a94f; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #ffe6b3; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 18 10 18;" />
+
+                        <Region VBox.vgrow="ALWAYS" />
+
+                        <HBox fx:id="boxAcoesArea" alignment="CENTER" spacing="14.0">
+                            <children>
+                                <Button fx:id="btnPrepararCasamento" managed="false" onAction="#acaoPrepararCasamento" text="Preparar Casamento" visible="false"  style="-fx-background-color: #7c4d25; -fx-text-fill: #fff7e6; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #c89b54; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 8 18 8 18;" />
+                                <Button fx:id="btnInspecionarJardim" managed="false" onAction="#acaoInspecionarJardim" text="Observar Jardim" visible="false"  style="-fx-background-color: #2c2623; -fx-text-fill: #f0e2c8; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #7d6748; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 7 14 7 14;" />
+                                <Button fx:id="btnDefinirAlvo" managed="false" onAction="#acaoDefinirAlvo" text="Definir Alvo" visible="false"  style="-fx-background-color: #7a1c1c; -fx-text-fill: #fff0f0; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #d96b6b; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 9 20 9 20;" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </center>
+
+            <bottom>
+                <VBox spacing="10.0">
+                    <padding>
+                        <Insets bottom="16.0" left="24.0" right="24.0" top="10.0" />
+                    </padding>
+                    <children>
+                        <VBox fx:id="boxNarrativa" managed="false" spacing="12.0" visible="false" style="-fx-background-color: rgba(14, 11, 12, 0.92); -fx-border-color: #c89b54; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;">
+                            <padding>
+                                <Insets bottom="14.0" left="18.0" right="18.0" top="14.0" />
+                            </padding>
+                            <children>
+                                <Label fx:id="lblTextoNarrativa" text="" wrapText="true"  style="-fx-text-fill: #f4ead5; -fx-font-size: 14px;" />
+                                <HBox alignment="BOTTOM_RIGHT">
+                                    <children>
+                                        <Button fx:id="btnProximoNarrativa" onAction="#acaoProximoNarrativa" text="Próximo"  style="-fx-background-color: #7c4d25; -fx-text-fill: #fff7e6; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #c89b54; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 8 18 8 18;" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+
+                        <HBox fx:id="boxLocomocao" alignment="CENTER" spacing="16.0" style="-fx-background-color: rgba(18, 14, 14, 0.86); -fx-background-radius: 12; -fx-border-color: #8c6239; -fx-border-width: 1.5; -fx-border-radius: 12;">
+                            <padding>
+                                <Insets bottom="10.0" left="16.0" right="16.0" top="10.0" />
+                            </padding>
+                            <children>
+                                <Button fx:id="btnIrFrente" onAction="#acaoIrFrente" text="Frente da Igreja"  style="-fx-background-color: #2c2623; -fx-text-fill: #f0e2c8; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #7d6748; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 7 14 7 14;" />
+                                <Button fx:id="btnIrInterior" onAction="#acaoIrInterior" text="Interior da Igreja"  style="-fx-background-color: #2c2623; -fx-text-fill: #f0e2c8; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #7d6748; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 7 14 7 14;" />
+                                <Button fx:id="btnIrJardim" onAction="#acaoIrJardim" text="Jardim"  style="-fx-background-color: #2c2623; -fx-text-fill: #f0e2c8; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #7d6748; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 7 14 7 14;" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </bottom>
+        </BorderPane>
+    </children>
+</StackPane>

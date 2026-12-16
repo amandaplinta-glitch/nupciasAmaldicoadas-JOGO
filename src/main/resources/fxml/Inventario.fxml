@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="650.0" prefWidth="480.0"
+           xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.InventarioController" style="-fx-font-family: 'Segoe UI', Arial, sans-serif;">
+    <children>
+        <!-- Tela Principal do Inventario -->
+        <VBox fx:id="painelPrincipal" alignment="TOP_CENTER" spacing="16.0" style="-fx-background-color: #2b211b;">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <children>
+                <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #f6e7c8;"
+                       text="Inventário do Cerimonialista" />
+                <Label fx:id="lblResumoInventario" style="-fx-text-fill: #d8c3a5; -fx-font-size: 13px;"
+                       text="Saldo: R$ 10.000,00 | Jornais: 0/5" />
+
+                <GridPane hgap="14.0" vgap="14.0" VBox.vgrow="ALWAYS">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50.0" />
+                        <ColumnConstraints percentWidth="50.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints percentHeight="50.0" />
+                        <RowConstraints percentHeight="50.0" />
+                    </rowConstraints>
+                    <children>
+                        <!-- Slot 1: Telefone (Loja) -->
+                        <VBox alignment="CENTER" spacing="8.0" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-background-color: #f4ece1; -fx-border-color: #8c6239; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 10;">
+                            <children>
+                                <Label style="-fx-font-weight: bold; -fx-text-fill: #3d2b1f;" text="Telefone" />
+                                <ImageView fx:id="imgTelefone" fitHeight="120.0" fitWidth="100.0" onMouseClicked="#acaoAbrirTelefone" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;" />
+                                <Button onAction="#acaoAbrirTelefone" text="Abrir Loja"  style="-fx-background-color: #7c4d25; -fx-text-fill: #fff7e6; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #c89b54; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 8 18 8 18;" />
+                            </children>
+                        </VBox>
+
+                        <!-- Slot 2: Arma -->
+                        <VBox fx:id="slotArma" alignment="CENTER" spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="0" style="-fx-background-color: #e6ddd0; -fx-border-color: #9c8c78; -fx-border-style: dashed; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 10;">
+                            <children>
+                                <Label style="-fx-font-weight: bold; -fx-text-fill: #3d2b1f;" text="Arma" />
+                                <ImageView fx:id="imgArma" fitHeight="120.0" fitWidth="110.0" pickOnBounds="true" preserveRatio="true" />
+                                <Label fx:id="lblArmaSlot" style="-fx-text-fill: #5a4636; -fx-font-weight: bold;" text="Espaço Vazio" />
+                            </children>
+                        </VBox>
+
+                        <!-- Slot 3: Envelope do Cliente -->
+                        <VBox alignment="CENTER" spacing="8.0" GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-background-color: #e6ddd0; -fx-border-color: #9c8c78; -fx-border-style: dashed; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 10;">
+                            <children>
+                                <Label style="-fx-font-weight: bold; -fx-text-fill: #3d2b1f;" text="Envelope do Cliente" />
+                                <VBox fx:id="boxEnvelopeConteudo" alignment="CENTER" managed="false" spacing="6.0" visible="false">
+                                    <children>
+                                        <ImageView fx:id="imgEnvelope" fitHeight="110.0" fitWidth="130.0" onMouseClicked="#acaoAbrirCarta" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;" />
+                                        <Button onAction="#acaoAbrirCarta" text="Ler Carta"  style="-fx-background-color: #7c4d25; -fx-text-fill: #fff7e6; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #c89b54; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 8 18 8 18;" />
+                                    </children>
+                                </VBox>
+                                <Label fx:id="lblEnvelopeVazio" style="-fx-text-fill: #7a6a58;" text="Inicie um casamento" wrapText="true" textAlignment="CENTER" />
+                            </children>
+                        </VBox>
+
+                        <!-- Slot 4: Prancheta -->
+                        <VBox fx:id="slotPrancheta" alignment="CENTER" spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="1" style="-fx-background-color: #e6ddd0; -fx-border-color: #9c8c78; -fx-border-style: dashed; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 10;">
+                            <children>
+                                <Label style="-fx-font-weight: bold; -fx-text-fill: #3d2b1f;" text="Prancheta" />
+                                <ImageView fx:id="imgPrancheta" fitHeight="115.0" fitWidth="115.0" onMouseClicked="#acaoAbrirPrancheta" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;" />
+                                <Button fx:id="btnAbrirPrancheta" onAction="#acaoAbrirPrancheta" text="Ver Jornais (0/5)"  style="-fx-background-color: #2c2623; -fx-text-fill: #f0e2c8; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #7d6748; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 7 14 7 14;" />
+                            </children>
+                        </VBox>
+                    </children>
+                </GridPane>
+            </children>
+        </VBox>
+
+        <!-- Sobreposicao: Carta do Cliente -->
+        <VBox fx:id="painelCarta" alignment="CENTER" managed="false" spacing="10.0" style="-fx-background-color: rgba(15,10,8,0.88);" visible="false">
+            <padding>
+                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+            </padding>
+            <children>
+                <StackPane prefHeight="550.0" prefWidth="420.0" style="-fx-background-color: #ffffff; -fx-background-radius: 8;">
+                    <children>
+                        <ImageView fx:id="imgFundoCarta" fitHeight="550.0" fitWidth="420.0" preserveRatio="false" />
+                        <ScrollPane fitToWidth="true" style="-fx-background: transparent; -fx-background-color: transparent;">
+                            <StackPane.margin>
+                                <Insets bottom="82.0" left="22.0" right="22.0" top="82.0" />
+                            </StackPane.margin>
+                            <content>
+                                <VBox spacing="8.0" style="-fx-background-color: rgba(255,255,255,0.85);">
+                                    <padding>
+                                        <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                                    </padding>
+                                    <children>
+                                        <Label fx:id="lblTituloCarta" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #4b2e16;" text="Carta" />
+                                        <Label fx:id="lblTextoCarta" style="-fx-font-size: 13px; -fx-text-fill: #241911;" text="" wrapText="true" />
+                                    </children>
+                                </VBox>
+                            </content>
+                        </ScrollPane>
+                    </children>
+                </StackPane>
+                <Button onAction="#acaoFecharCarta" text="Fechar Carta"  style="-fx-background-color: #7c4d25; -fx-text-fill: #fff7e6; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #c89b54; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 8 18 8 18;" />
+            </children>
+        </VBox>
+
+        <!-- Sobreposicao: Prancheta com os 5 Jornais -->
+        <VBox fx:id="painelPrancheta" alignment="TOP_CENTER" managed="false" spacing="12.0" style="-fx-background-color: #3a2a1d;" visible="false">
+            <padding>
+                <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+            </padding>
+            <children>
+                <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #f6e7c8;" text="Prancheta de Jornais" />
+                <HBox alignment="CENTER" spacing="6.0">
+                    <children>
+                        <Button fx:id="btnJornal1" onAction="#acaoSelecionarJornal1" text="J1"  style="-fx-background-color: #2c2623; -fx-text-fill: #f0e2c8; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #7d6748; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 7 14 7 14;" />
+                        <Button fx:id="btnJornal2" onAction="#acaoSelecionarJornal2" text="J2"  style="-fx-background-color: #2c2623; -fx-text-fill: #f0e2c8; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #7d6748; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 7 14 7 14;" />
+                        <Button fx:id="btnJornal3" onAction="#acaoSelecionarJornal3" text="J3"  style="-fx-background-color: #2c2623; -fx-text-fill: #f0e2c8; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #7d6748; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 7 14 7 14;" />
+                        <Button fx:id="btnJornal4" onAction="#acaoSelecionarJornal4" text="J4"  style="-fx-background-color: #2c2623; -fx-text-fill: #f0e2c8; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #7d6748; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 7 14 7 14;" />
+                        <Button fx:id="btnJornal5" onAction="#acaoSelecionarJornal5" text="J5"  style="-fx-background-color: #2c2623; -fx-text-fill: #f0e2c8; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #7d6748; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 7 14 7 14;" />
+                    </children>
+                </HBox>
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: #f4ead6;">
+                    <content>
+                        <VBox spacing="10.0" style="-fx-background-color: #f4ead6;">
+                            <padding>
+                                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                            </padding>
+                            <children>
+                                <Label fx:id="lblJornalData" style="-fx-font-style: italic; -fx-font-size: 13px; -fx-text-fill: #4f3b28;" text="" wrapText="true" />
+                                <Label fx:id="lblJornalManchete" style="-fx-font-weight: bold; -fx-font-size: 15px; -fx-text-fill: #1f1610;" text="" wrapText="true" />
+                                <Label fx:id="lblJornalCorpo" style="-fx-font-size: 13.5px; -fx-text-fill: #241c15;" text="" wrapText="true" />
+                            </children>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+                <Button onAction="#acaoFecharPrancheta" text="Fechar Prancheta"  style="-fx-background-color: #7c4d25; -fx-text-fill: #fff7e6; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #c89b54; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 8 18 8 18;" />
+            </children>
+        </VBox>
+
+        <!-- Sobreposicao: Container onde Loja.fxml sera carregada -->
+        <StackPane fx:id="painelLojaContainer" managed="false" style="-fx-background-color: rgba(12,10,10,0.88);" visible="false" />
+    </children>
+</StackPane>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="650.0" prefWidth="980.0"
+           xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.CreditosController" style="-fx-font-family: 'Segoe UI', Arial, sans-serif;">
+    <children>
+        <ImageView fx:id="imgFundo" fitHeight="650.0" fitWidth="980.0" preserveRatio="false" />
+
+        <VBox alignment="CENTER" maxHeight="420.0" maxWidth="640.0" spacing="16.0" style="-fx-background-color: rgba(18, 14, 14, 0.86); -fx-background-radius: 12; -fx-border-color: #8c6239; -fx-border-width: 1.5; -fx-border-radius: 12;">
+            <padding>
+                <Insets bottom="30.0" left="36.0" right="36.0" top="30.0" />
+            </padding>
+            <children>
+                <Label text="Créditos"  style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #f6e7c8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.85), 8, 0.3, 0, 2);" />
+
+                <VBox alignment="CENTER" spacing="10.0">
+                    <children>
+                        <Label style="-fx-text-fill: #ffe6b3; -fx-font-size: 16px; -fx-font-weight: bold;"
+                               text="Nome do jogo: A Maldição das Núpcias" wrapText="true" textAlignment="CENTER" />
+                        <Label style="-fx-text-fill: #f4ead5; -fx-font-size: 15px;"
+                               text="Nome da dupla: Amanda Dullius Plinta e Karina Silva Peres Romero" wrapText="true" textAlignment="CENTER" />
+                        <Label style="-fx-text-fill: #f4ead5; -fx-font-size: 15px;"
+                               text="Disciplina: Tópicos em Linguagem de Programação 2" wrapText="true" textAlignment="CENTER" />
+                        <Label style="-fx-text-fill: #d8c3a5; -fx-font-size: 15px;"
+                               text="Tecnologias utilizadas: JavaFX with Maven, PgAdmin e Gemini." wrapText="true" textAlignment="CENTER" />
+                    </children>
+                </VBox>
+
+                <Button onAction="#acaoVoltar" text="Voltar ao Menu"  style="-fx-background-color: #7c4d25; -fx-text-fill: #fff7e6; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #c89b54; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 8 18 8 18;" />
+            </children>
+        </VBox>
+    </children>
+</StackPane>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="650.0" prefWidth="980.0"
+           xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.MenuPrincipalController">
+    <children>
+        <ImageView fx:id="imgFundo" fitHeight="650.0" fitWidth="980.0" preserveRatio="false" />
+
+        <VBox alignment="CENTER" maxHeight="450.0" maxWidth="460.0" spacing="16.0" style="-fx-background-color: rgba(18, 14, 14, 0.86); -fx-background-radius: 12; -fx-border-color: #8c6239; -fx-border-width: 1.5; -fx-border-radius: 12;">
+            <padding>
+                <Insets bottom="30.0" left="35.0" right="35.0" top="30.0" />
+            </padding>
+            <children>
+                <Label text="A Maldição das Núpcias" wrapText="true" textAlignment="CENTER"  style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #f6e7c8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.85), 8, 0.3, 0, 2);" />
+                
+                <VBox spacing="6.0" maxWidth="320.0">
+                    <children>
+                        <Label style="-fx-text-fill: #f0e2c8; -fx-font-weight: bold;" text="Nome do Jogador:" />
+                        <TextField fx:id="txtNomeJogador" promptText="Digite seu nome..." />
+                    </children>
+                </VBox>
+
+                <Button maxWidth="240.0" onAction="#acaoJogar" text="Jogar"  style="-fx-background-color: #7c4d25; -fx-text-fill: #fff7e6; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #c89b54; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 8 18 8 18;" />
+                <Button maxWidth="240.0" onAction="#acaoRanking" text="Ranking"  style="-fx-background-color: #2c2623; -fx-text-fill: #f0e2c8; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #7d6748; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 7 14 7 14;" />
+                <Button maxWidth="240.0" onAction="#acaoCreditos" text="Créditos"  style="-fx-background-color: #2c2623; -fx-text-fill: #f0e2c8; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #7d6748; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 7 14 7 14;" />
+                <Button maxWidth="240.0" onAction="#acaoEncerrar" text="Encerrar"  style="-fx-background-color: #7a1c1c; -fx-text-fill: #fff0f0; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #d96b6b; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 9 20 9 20;" />
+            </children>
+        </VBox>
+    </children>
+</StackPane>

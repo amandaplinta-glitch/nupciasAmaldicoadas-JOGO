@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="680.0" prefWidth="1020.0"
+           xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.DefinirAlvoController" style="-fx-font-family: 'Segoe UI', Arial, sans-serif;">
+    <children>
+        <ImageView fx:id="imgFundo" fitHeight="680.0" fitWidth="1020.0" preserveRatio="false" />
+
+        <!-- Painel de Dedução e Confronto -->
+        <VBox fx:id="painelEscolha" alignment="TOP_CENTER" maxHeight="620.0" maxWidth="780.0" spacing="14.0" style="-fx-background-color: rgba(18, 14, 14, 0.86); -fx-background-radius: 12; -fx-border-color: #8c6239; -fx-border-width: 1.5; -fx-border-radius: 12;">
+            <padding>
+                <Insets bottom="22.0" left="28.0" right="28.0" top="22.0" />
+            </padding>
+            <children>
+                <Label style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #f6e7c8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.85), 8, 0.3, 0, 2); -fx-font-size: 26px;" text="Definir Alvo — Confronto Final" />
+                <Label style="-fx-text-fill: #e8d8be; -fx-font-size: 13px;"
+                       text="Marque os jornais que trazem informações VERDADEIRAS, selecione o verdadeiro culpado e enfrente o alvo com sua arma."
+                       wrapText="true" textAlignment="CENTER" />
+
+                <ScrollPane fitToWidth="true" prefHeight="250.0" style="-fx-background: transparent; -fx-background-color: rgba(25,18,16,0.75);">
+                    <content>
+                        <VBox spacing="10.0" style="-fx-background-color: transparent;">
+                            <padding>
+                                <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
+                            </padding>
+                            <children>
+                                <Label style="-fx-text-fill: #f6e7c8; -fx-font-weight: bold; -fx-font-size: 14px;"
+                                       text="1. Selecione os jornais verdadeiros (CheckBox):" />
+                                <CheckBox fx:id="chkJornal1" style="-fx-text-fill: #f4ead5;" text="Jornal 1" wrapText="true" />
+                                <CheckBox fx:id="chkJornal2" style="-fx-text-fill: #f4ead5;" text="Jornal 2" wrapText="true" />
+                                <CheckBox fx:id="chkJornal3" style="-fx-text-fill: #f4ead5;" text="Jornal 3" wrapText="true" />
+                                <CheckBox fx:id="chkJornal4" style="-fx-text-fill: #f4ead5;" text="Jornal 4" wrapText="true" />
+                                <CheckBox fx:id="chkJornal5" style="-fx-text-fill: #f4ead5;" text="Jornal 5" wrapText="true" />
+                            </children>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <HBox alignment="CENTER_LEFT" spacing="24.0">
+                    <children>
+                        <VBox spacing="6.0">
+                            <children>
+                                <Label style="-fx-text-fill: #f6e7c8; -fx-font-weight: bold; -fx-font-size: 14px;"
+                                       text="2. Suspeito Culpado (ChoiceBox):" />
+                                <ChoiceBox fx:id="cbSuspeitos" prefWidth="220.0" />
+                            </children>
+                        </VBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <children>
+                                <ImageView fx:id="imgArmaEquipada" fitHeight="64.0" fitWidth="64.0" preserveRatio="true" />
+                                <VBox spacing="2.0">
+                                    <children>
+                                        <Label style="-fx-text-fill: #d8c3a5; -fx-font-size: 12px;" text="Arma Equipada:" />
+                                        <Label fx:id="lblArmaEquipada" style="-fx-text-fill: #ffe6b3; -fx-font-weight: bold; -fx-font-size: 15px;" text="-" />
+                                        <Label fx:id="lblSaldoAtual" style="-fx-text-fill: #a8e6a3; -fx-font-size: 12px;" text="Saldo: R$ 0,00" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </HBox>
+
+                <HBox alignment="CENTER" spacing="16.0">
+                    <children>
+                        <Button onAction="#acaoVoltar" text="Voltar para a Igreja"  style="-fx-background-color: #2c2623; -fx-text-fill: #f0e2c8; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #7d6748; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 7 14 7 14;" />
+                        <Button onAction="#acaoDerrotarAlvo" text="Derrotar Alvo"  style="-fx-background-color: #7a1c1c; -fx-text-fill: #fff0f0; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #d96b6b; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 9 20 9 20;" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <!-- Painel de Vitoria / Finalizacao -->
+        <VBox fx:id="painelVitoria" alignment="CENTER" managed="false" maxHeight="520.0" maxWidth="720.0" spacing="16.0" visible="false" style="-fx-background-color: rgba(18, 14, 14, 0.86); -fx-background-radius: 12; -fx-border-color: #8c6239; -fx-border-width: 1.5; -fx-border-radius: 12;">
+            <padding>
+                <Insets bottom="28.0" left="32.0" right="32.0" top="28.0" />
+            </padding>
+            <children>
+                <Label style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #f6e7c8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.85), 8, 0.3, 0, 2); -fx-font-size: 28px;" text="Maldição Quebrada!" />
+                <Label style="-fx-text-fill: #f4ead5; -fx-font-size: 14px;"
+                       text="Ao erguer a Cruz contra o falso padre no altar de Lontuí, a entidade presa ao santuário é finalmente expurgada. A verdade sobre o seu avô e todas as vítimas foi revelada, encerrando meio século de horror."
+                       wrapText="true" textAlignment="CENTER" />
+                <Label fx:id="lblResumoVitoria" style="-fx-text-fill: #ffe6b3; -fx-font-size: 15px; -fx-font-weight: bold;" text="" textAlignment="CENTER" wrapText="true" />
+                <HBox alignment="CENTER" spacing="16.0">
+                    <children>
+                        <Button onAction="#acaoIrRanking" text="Ver Ranking"  style="-fx-background-color: #7c4d25; -fx-text-fill: #fff7e6; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #c89b54; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 8 18 8 18;" />
+                        <Button onAction="#acaoIrMenu" text="Menu Principal"  style="-fx-background-color: #2c2623; -fx-text-fill: #f0e2c8; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-color: #7d6748; -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 7 14 7 14;" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</StackPane>
